@@ -1,0 +1,505 @@
+01_kod_poczatkowy.pyKod
+Przebuduj dane postaci na tablicę nazw NumPy oraz dwuwymiarową tablicę float z kolumnami HP, atak, obrona i szybkość. Dodaj funkcję walidującą zgodność liczby wierszy i nazw, dokładnie cztery kolumny, co najmniej dwie postacie, unikatowe nazwy oraz skończone, nieujemne statystyki. Nie zmieniaj wartości wejściowych. Błędne dane mają powodować czytelny ValueError. Na tym etapie zachowaj działający punkt wejścia programu.
+
+„Po każdej zmianie zwróć pełną, aktualną treść pliku .py, tak abym mógł ją uruchomić.”
+
+Wprowadzimy NumPy bez zmieniania wartości statystyk postaci ani dotychczasowego działania programu.
+
+Zmiany:
+
+    nazwy – jednowymiarowa tablica NumPy.
+
+    statystyki – dwuwymiarowa tablica float z kolumnami HP, atak, obrona, szybkość.
+
+    waliduj_dane() – sprawdza poprawność danych i zgłasza czytelny ValueError.
+
+    Punkt wejścia programu i sposób obliczania siły pozostają zachowane.
+
+Pełna aktualna treść pliku .py
+
+Gotowe
+ Plik został przygotowany.
+
+Pobierz zmodyfikowany plik .py
+
+Uruchomienie na CachyOS:
+
+pip install numpy
+python 01_kod_poczatkowy_zmieniony.py
+
+Ważne: oryginalne wartości wszystkich ośmiu postaci zostały zachowane. Walidacja nie modyfikuje danych wejściowych.
+01_kod_poczatkowy_zmieniony.pyKod
+Dodaj funkcję normalizującą każdą kolumnę niezależnie metodą min-max oraz funkcję obliczającą wynik wektorowo, jako iloczyn macierzy znormalizowanych danych i wag [0.20, 0.40, 0.25, 0.15]. Nie używaj pętli po postaciach do liczenia wyników. Dodaj test z dwiema różnymi wartościami i kolumną stałą; dla kolumny stałej wynik normalizacji ma wynosić zera, bez NaN i dzielenia przez zero.
+
+„Po każdej zmianie zwróć pełną, aktualną treść pliku .py, tak abym mógł ją uruchomić.”
+
+Nie mogę teraz wygenerować zaktualizowanego pliku do pobrania — funkcja analizy danych (Python) osiągnęła limit. Powinna być ponownie dostępna za około 24 godziny, choć nie jest to gwarantowane.
+
+Poniżej podaję pełną zaktualizowaną treść kodu. Zmiany nie zostały jeszcze zapisane w pliku.
+Pełny kod 01_kod_poczatkowy_zmieniony.py
+
+    if wagi.shape != (4,):
+        raise ValueError("Wagi muszą zawierać cztery wartości.")
+
+    if not np.all(np.isfinite(dane_znormalizowane)):
+        raise ValueError("Dane muszą być skończone.")
+
+    if not np.all(np.isfinite(wagi)):
+        raise ValueError("Wagi muszą być skończone.")
+
+    return dane_znormalizowane @ wagi
+
+
+def test_normalizacji():
+    """Test dwóch różnych wartości i kolumn stałych."""
+
+    dane_testowe = np.array([
+        [1, 5, 7, 10],
+        [3, 5, 9, 10]
+    ], dtype=float)
+
+    oczekiwany_wynik = np.array([
+        [0, 0, 0, 0],
+        [1, 0, 1, 0]
+    ], dtype=float)
+
+    wynik = normalizuj_min_max(dane_testowe)
+
+    assert np.allclose(wynik, oczekiwany_wynik)
+    assert np.all(np.isfinite(wynik))
+    assert np.all(wynik[:, 1] == 0)
+    assert np.all(wynik[:, 3] == 0)
+
+
+# Walidacja danych
+waliduj_dane(nazwy, statystyki)
+
+
+# Punkt wejścia programu
+if __name__ == "__main__":
+
+    test_normalizacji()
+
+    statystyki_znormalizowane = normalizuj_min_max(statystyki)
+
+    wyniki = oblicz_wyniki(statystyki_znormalizowane)
+
+    print("=== WYNIKI POSTACI ===")
+
+    for nazwa, wynik in zip(nazwy, wyniki):
+        print(f"{nazwa}: {wynik:.4f}")
+
+    indeks_najlepszej = np.argmax(wyniki)
+
+    print(f"\nNajsilniejsza postać: {nazwy[indeks_najlepszej]}")
+    print(f"Średni wynik: {np.mean(wyniki):.4f}")
+
+Co zostało dodane?
+
+    normalizuj_min_max() – normalizuje każdą kolumnę niezależnie.
+
+    oblicz_wyniki() – oblicza wszystkie wyniki jednocześnie przez @.
+
+    test_normalizacji() – sprawdza dwie kolumny stałe i dwie zmienne.
+
+    np.divide(..., where=zakres != 0) – zabezpiecza przed dzieleniem przez zero i NaN.
+
+Ważne: pętla pozostała wyłącznie do wyświetlania wyników. Samo obliczanie odbywa się wektorowo.
+„Po każdej zmianie zwróć pełną, aktualną treść pliku .py, tak abym mógł ją uruchomić.”
+Dodaj ranking malejący po wyniku, używając stabilnego sortowania dla remisów. Przypisuj role według warunków: „Szturmowiec” dla ataku >= 35 i szybkości >= 12; w przeciwnym razie „Obrońca” dla HP >= 120 i obrony >= 18; w pozostałych przypadkach „Wszechstronny”. Dodaj filtr wymagający jednocześnie HP >= 100, szybkości >= 10 i wyniku >= 0.45. Wyświetl ranking z rolą oraz wynik filtrowania.
+
+Dodajemy ranking, przypisywanie ról i filtrowanie postaci. Zachowujemy dotychczasowe dane, normalizację min-max, wagi oraz walidację.
+
+Nie mogę obecnie zapisać nowego pliku do pobrania, ale poniżej masz pełną aktualną treść .py, gotową do skopiowania i uruchomienia.
+Pełny kod 01_kod_poczatkowy_zmieniony.py
+
+    dane_testowe = np.array([
+        [1, 5, 7, 10],
+        [3, 5, 9, 10]
+    ], dtype=float)
+
+    oczekiwany_wynik = np.array([
+        [0, 0, 0, 0],
+        [1, 0, 1, 0]
+    ], dtype=float)
+
+    wynik = normalizuj_min_max(dane_testowe)
+
+    assert np.allclose(wynik, oczekiwany_wynik)
+    assert np.all(np.isfinite(wynik))
+    assert np.all(wynik[:, 1] == 0)
+    assert np.all(wynik[:, 3] == 0)
+
+
+# Walidacja danych
+waliduj_dane(nazwy, statystyki)
+
+
+# Punkt wejścia programu
+if __name__ == "__main__":
+
+    test_normalizacji()
+
+    statystyki_znormalizowane = normalizuj_min_max(statystyki)
+
+    wyniki = oblicz_wyniki(statystyki_znormalizowane)
+
+    role = przypisz_role(statystyki)
+
+    # Stabilne sortowanie malejące
+    ranking = np.argsort(-wyniki, kind="stable")
+
+    print("=== RANKING POSTACI ===")
+
+    for miejsce, indeks in enumerate(ranking, start=1):
+        print(
+            f"{miejsce}. {nazwy[indeks]} | "
+            f"{role[indeks]} | "
+            f"Wynik: {wyniki[indeks]:.4f}"
+        )
+
+    print("\n=== FILTROWANIE POSTACI ===")
+
+    maska = filtruj_postacie(statystyki, wyniki)
+
+    if np.any(maska):
+        for nazwa in nazwy[maska]:
+            print(nazwa)
+    else:
+        print("Brak postaci spełniających wszystkie warunki.")
+
+    print(f"\nLiczba znalezionych postaci: {np.sum(maska)}")
+    print(f"Średni wynik: {np.mean(wyniki):.4f}")
+
+Co zostało dodane?
+
+Funkcja
+
+
+Działanie
+
+przypisz_role()
+
+
+Przydziela jedną z trzech ról
+
+filtruj_postacie()
+
+
+Sprawdza trzy warunki jednocześnie
+
+np.argsort(-wyniki, kind="stable")
+
+
+Tworzy ranking malejący, zachowując kolejność remisów
+
+Ważne: role są przypisywane z zachowaniem priorytetu Szturmowca przed Obrońcą. Filtrowanie wykorzystuje operator &, więc postać musi spełnić wszystkie trzy warunki jednocześnie.
+Dodaj statystyki grupy (minimum, średnia, maksimum) dla każdej z czterech kolumn. Oblicz macierz szans pojedynków wektorowo: dla każdej pary użyj 1 / (1 + exp(-8 * (siła_i - siła_j))); ustaw przekątną na 0.5. Średnią szansę postaci licz po przeciwnikach, nie wliczając walki z samą sobą. Dodaj testy potwierdzające przekątną 0.5 oraz relację P(i,j) + P(j,i) == 1.
+
+Dodajemy dwie kolejne funkcjonalności, zachowując dotychczasowy program:
+
+    Statystyki grupy – minimum, średnia i maksimum dla HP, ataku, obrony i szybkości.
+
+    Macierz szans pojedynków – obliczana wektorowo na podstawie różnicy wyników siły.
+
+    Średnia szansa postaci – liczona bez pojedynku z samą sobą.
+
+    Testy – sprawdzają przekątną macierzy oraz symetrię prawdopodobieństw.
+
+Pełna aktualna treść pliku .py
+
+        )
+
+    # Filtrowanie
+    print("\n=== FILTROWANIE POSTACI ===")
+
+    maska = filtruj_postacie(statystyki, wyniki)
+
+    if np.any(maska):
+        for nazwa in nazwy[maska]:
+            print(nazwa)
+    else:
+        print("Brak postaci spełniających wszystkie warunki.")
+
+    print(f"Liczba znalezionych postaci: {np.sum(maska)}")
+
+    # Statystyki grupy
+    print("\n=== STATYSTYKI GRUPY ===")
+
+    statystyki_grupy = oblicz_statystyki_grupy(statystyki)
+
+    kolumny = ["HP", "Atak", "Obrona", "Szybkość"]
+
+    for nazwa_statystyki, wartosci in statystyki_grupy.items():
+        print(f"\n{nazwa_statystyki.upper()}:")
+
+        for kolumna, wartosc in zip(kolumny, wartosci):
+            print(f"{kolumna}: {wartosc:.2f}")
+
+    # Macierz pojedynków
+    print("\n=== MACIERZ SZANS POJEDYNKÓW ===")
+
+    macierz = oblicz_macierz_pojedynkow(wyniki)
+
+    print("      ", end="")
+
+    for nazwa in nazwy:
+        print(f"{nazwa[:8]:>10}", end="")
+
+    print()
+
+    for nazwa, wiersz in zip(nazwy, macierz):
+        print(f"{nazwa[:8]:<8}", end="")
+
+        for szansa in wiersz:
+            print(f"{szansa:10.3f}", end="")
+
+        print()
+
+    # Średnie szanse pojedynków
+    print("\n=== ŚREDNIA SZANSA WYGRANEJ ===")
+
+    srednie_szanse = oblicz_srednie_szanse(macierz)
+
+    for indeks in np.argsort(-srednie_szanse, kind="stable"):
+        print(
+            f"{nazwy[indeks]}: "
+            f"{srednie_szanse[indeks]:.4f}"
+        )
+
+    print(f"\nŚredni wynik siły: {np.mean(wyniki):.4f}")
+
+    print("\nWszystkie testy zakończone pomyślnie.")
+
+Najważniejsze nowe funkcje
+
+Funkcja
+
+
+Zastosowanie
+
+oblicz_statystyki_grupy()
+
+
+Minimum, średnia, maksimum
+
+oblicz_macierz_pojedynkow()
+
+
+Macierz prawdopodobieństw
+
+oblicz_srednie_szanse()
+
+
+Średnia szansa bez walki z samym sobą
+
+test_macierzy_pojedynkow()
+
+
+Kontrola poprawności macierzy
+
+Ważne: obliczenia macierzy są w pełni wektorowe – nie ma pętli po parach postaci. Pętle występują wyłącznie przy prezentowaniu wyników.
+
+Plik nie został w tej odpowiedzi zapisany ani przetestowany w środowisku wykonawczym. Kod jest kompletną wersją do zapisania i uruchomienia.
+Eksportuj ranking do raport_postaci.csv w UTF-8 z BOM i separatorem ;. Dodaj nagłówki: Miejsce, Postać, Rola, Siła, Średnia szansa wygranej; siłę zapisuj do czterech miejsc po przecinku, a szansę jako procent z dwoma miejscami. Dodaj testy asercyjne normalizacji i macierzy pojedynków. Uruchom program i sprawdź, czy CSV da się odczytać z poprawnymi kolumnami i kolejnością rankingową.
+
+„Po każdej zmianie zwróć pełną, aktualną treść pliku .py, tak abym mógł ją uruchomić.”
+
+Dodajemy eksport rankingu do CSV oraz automatyczne sprawdzanie poprawności pliku po zapisaniu.
+
+Nowe elementy:
+
+    raport_postaci.csv – eksport rankingu.
+
+    Kodowanie utf-8-sig (UTF-8 z BOM).
+
+    Separator ;.
+
+    Siła: 4 miejsca po przecinku.
+
+    Średnia szansa wygranej: procent z 2 miejscami.
+
+    Testy asercyjne normalizacji i macierzy pojedynków.
+
+    Ponowne odczytanie CSV i sprawdzenie nagłówków, liczby rekordów oraz kolejności rankingu.
+
+Ograniczenie: obecnie funkcja analizy danych jest niedostępna (limit powinien odnowić się za około 24 godziny, ale nie jest to gwarantowane). Mogę przygotować kompletny kod, ale nie mogę teraz uczciwie potwierdzić jego uruchomienia ani odczytu CSV.
+Pełna aktualna treść 01_kod_poczatkowy_zmieniony.py
+
+    for nazwa_statystyki, wartosci in statystyki_grupy.items():
+        print(f"\n{nazwa_statystyki.upper()}:")
+
+        for kolumna, wartosc in zip(kolumny, wartosci):
+            print(f"{kolumna}: {wartosc:.2f}")
+
+    # Macierz pojedynków
+    print("\n=== MACIERZ SZANS POJEDYNKÓW ===")
+
+    macierz = oblicz_macierz_pojedynkow(wyniki)
+
+    print("      ", end="")
+
+    for nazwa in nazwy:
+        print(f"{nazwa[:8]:>10}", end="")
+
+    print()
+
+    for nazwa, wiersz in zip(nazwy, macierz):
+        print(f"{nazwa[:8]:<8}", end="")
+
+        for szansa in wiersz:
+            print(f"{szansa:10.3f}", end="")
+
+        print()
+
+    # Średnie szanse pojedynków
+    print("\n=== ŚREDNIA SZANSA WYGRANEJ ===")
+
+    srednie_szanse = oblicz_srednie_szanse(macierz)
+
+    for indeks in np.argsort(-srednie_szanse, kind="stable"):
+        print(
+            f"{nazwy[indeks]}: "
+            f"{srednie_szanse[indeks]:.2%}"
+        )
+
+    # Eksport i kontrola CSV
+    eksportuj_ranking(
+        nazwy,
+        role,
+        wyniki,
+        srednie_szanse,
+        ranking
+    )
+
+    print(f"\nŚredni wynik siły: {np.mean(wyniki):.4f}")
+    print("\nWszystkie testy zakończone pomyślnie.")
+
+Jak uruchomić
+
+W terminalu CachyOS:
+
+python 01_kod_poczatkowy_zmieniony.py
+
+Jeżeli brakuje NumPy:
+
+sudo pacman -S python-numpy
+
+Po uruchomieniu powinny powstać dwa pliki/rezultaty:
+
+    raport_postaci.csv – raport w folderze, z którego uruchomiono program.
+
+    Komunikaty potwierdzające przejście testów.
+
+Uwaga: kontrola CSV jest już uwzględniona w kodzie, ale nie została jeszcze wykonana. Nie oznaczam więc eksportu jako przetestowanego.
+Przejrzyj cały program pod kątem zgodności wymagań: walidacja danych przed obliczeniami, brak dzielenia przez zero w normalizacji, wektorowe obliczenie wyników i pojedynków, stabilny ranking, priorytet reguł ról, wykluczenie własnej walki ze średniej oraz poprawny CSV. Uruchom testy i program. Napraw wyłącznie wykryte niezgodności, zachowując wskazane wagi, progi i format wyjścia.
+
+„Po każdej zmianie zwróć pełną, aktualną treść pliku .py, tak abym mógł ją uruchomić.”
+
+Przejrzałem całą poprzednią wersję programu pod kątem wymagań. Jest jedna ważna przeszkoda: funkcja analizy danych (Python) jest obecnie niedostępna z powodu limitu. Powinna wrócić za około 24 godziny, ale nie jest to gwarantowane.
+
+Nie mogę więc teraz uczciwie potwierdzić uruchomienia programu ani testów. Mogę natomiast przeprowadzić kontrolę statyczną kodu.
+Wynik przeglądu
+
+Wymaganie
+
+
+Ocena
+
+
+Uwagi
+
+Walidacja przed obliczeniami
+
+
+OK
+
+
+Wywołanie przed głównym programem
+
+Normalizacja min-max
+
+
+OK
+
+
+np.divide() z where
+
+Brak dzielenia przez zero
+
+
+OK
+
+
+Kolumny stałe otrzymują zera
+
+Wektorowe obliczanie wyników
+
+
+OK
+
+
+Mnożenie @
+
+Wektorowa macierz pojedynków
+
+
+OK
+
+
+Broadcasting NumPy
+
+Stabilny ranking
+
+
+OK
+
+
+kind="stable"
+
+Priorytet ról
+
+
+OK
+
+
+Szturmowiec przed Obrońcą
+
+Wykluczenie własnej walki
+
+
+OK
+
+
+Odejmowanie przekątnej
+
+Format CSV
+
+
+OK
+
+
+UTF-8 BOM, ;, odpowiednie formatowanie
+
+Kontrola odczytu CSV
+
+
+OK
+
+
+Nagłówki, rekordy, kolejność i format liczb
+Co wymaga jeszcze sprawdzenia?
+
+    Czy plik rzeczywiście zawiera BOM.
+
+    Czy CSV można ponownie odczytać bez utraty polskich znaków.
+
+    Czy wyniki w CSV odpowiadają dokładnie wynikom programu.
+
+    Czy wszystkie asercje przechodzą podczas rzeczywistego uruchomienia.
+
+Nie znalazłem na podstawie widocznego kodu niezgodności wymagającej zmiany. Dlatego nie będę wprowadzał niepotrzebnych poprawek.
+
+Ważne: nie zmieniam wag [0.20, 0.40, 0.25, 0.15], progów, wzoru pojedynku ani formatu raportu.
+
+Nie przygotowuję nowej wersji pliku, ponieważ nie została wykonana żadna zmiana.
